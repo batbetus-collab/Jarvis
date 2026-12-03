@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050b18">
+  <meta name="description" content="JARVIS, assistant personnel multi-agents.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/jarvis-192.png">
+  <title>JARVIS</title>
+  <style>
+    :root{color-scheme:dark;--bg:#050b18;--panel:rgba(13,28,50,.78);--cyan:#62eaff;--blue:#478cff;--muted:#91a9c5;--line:rgba(98,234,255,.22)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#12365a 0,#09172b 38%,var(--bg) 75%);color:#eaf8ff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(98,234,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(98,234,255,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(to bottom,black,transparent 75%)}
+    .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(88px + env(safe-area-inset-bottom))}
+    header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}
+    .brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border:1px solid var(--cyan);border-radius:14px;display:grid;place-items:center;box-shadow:0 0 22px #36dfff55,inset 0 0 16px #36dfff22;color:var(--cyan);font-size:23px}
+    h1{font-size:22px;letter-spacing:5px;margin:0;font-weight:750}.sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+    .status{font-size:11px;color:#8ef7cf;border:1px solid #3cbd9670;padding:7px 10px;border-radius:20px;background:#0d342d88}
+    .hero{border:1px solid var(--line);border-radius:24px;padding:22px 18px;background:linear-gradient(140deg,#123b5a99,#0a1930bb 60%,#121a3b99);box-shadow:0 0 36px #28cfff18;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #62eaff35;border-radius:50%;right:-65px;top:-85px;box-shadow:0 0 0 18px #62eaff08,0 0 0 38px #62eaff06}
+    .eyebrow{font-size:10px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase}.hero h2{font-size:27px;margin:10px 0 7px}.hero p{margin:0;color:#a9c0d8;font-size:13px;line-height:1.55;max-width:390px}
+    .orb-wrap{display:flex;justify-content:center;padding:26px 0 22px}.orb{width:116px;height:116px;border-radius:50%;border:1px solid #78f3ffb0;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#51e9ff35 0,#176e9c22 42%,transparent 70%);box-shadow:0 0 24px #28dfff77,inset 0 0 25px #28dfff55}
+    .orb:before,.orb:after{content:"";position:absolute;border:1px solid #54eaff70;border-radius:50%;inset:-10px;transform:rotateX(68deg);box-shadow:0 0 18px #42dfff44}.orb:after{inset:-18px;transform:rotateY(68deg) rotateX(10deg);border-color:#718dff88}
+    .orb span{font-size:37px;color:#c5fbff;text-shadow:0 0 18px var(--cyan)}
+    .section-title{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 12px}.section-title h3{margin:0;font-size:13px;letter-spacing:2px;text-transform:uppercase}.section-title small{color:var(--muted);font-size:10px}
+    .agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .agent{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:14px;min-height:104px;backdrop-filter:blur(10px)}
+    .agent .ico{font-size:20px;color:var(--cyan)}.agent b{display:block;font-size:12px;letter-spacing:1.5px;margin:8px 0 4px}.agent small{color:var(--muted);font-size:11px}
+    .chat{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:15px}
+    .chat-head{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:700;letter-spacing:1px}.dot{width:7px;height:7px;background:#69f2c4;border-radius:50%;box-shadow:0 0 9px #69f2c4}
+    .bubble{margin:14px 0;background:#112b46;border:1px solid #4bdcfb38;border-radius:14px 14px 14px 4px;padding:12px;font-size:12px;line-height:1.5;color:#d9f3ff}
+    .compose{display:flex;gap:8px}.compose input{flex:1;min-width:0;background:#071426;border:1px solid #4bdcfb55;border-radius:12px;padding:13px;color:white;font-size:13px;outline:none}.compose button{border:0;border-radius:12px;background:linear-gradient(135deg,#36d9f3,#477bff);color:#03101e;font-weight:800;padding:0 16px}
+    .hint{font-size:10px;color:#819ab6;margin:9px 2px 0}.bottom{position:fixed;bottom:0;left:0;right:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#050b18eF;border-top:1px solid var(--line);backdrop-filter:blur(15px);display:flex;justify-content:center;gap:clamp(20px,8vw,56px)}
+    .nav{border:0;background:none;color:#91a9c5;font-size:10px;display:grid;gap:4px;justify-items:center}.nav span{font-size:18px}.nav.active{color:var(--cyan)}
+    @media(min-width:600px){.agents{grid-template-columns:repeat(4,1fr)}.hero{padding:28px}.hero h2{font-size:32px}}
+  </style>
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="brand"><div class="logo">✧</div><div><h1>JARVIS</h1><div class="sub">PERSONAL INTELLIGENCE SYSTEM</div></div></div>
+      <div class="status">● INTERFACE ACTIVE</div>
+    </header>
+    <section class="hero">
+      <div class="eyebrow">Système personnel · Prototype 01</div>
+      <h2>Bonjour, Bapt.</h2>
+      <p>Ton centre de commande est initialisé. Les modules IA seront connectés progressivement, avec validation avant toute action importante.</p>
+      <div class="orb-wrap"><div class="orb"><span>✧</span></div></div>
+    </section>
+    <div class="section-title"><h3>Équipe d'agents</h3><small>4 modules prévus</small></div>
+    <section class="agents">
+      <article class="agent"><div class="ico">⌕</div><b>SCOUT</b><small>Recherche & veille</small></article>
+      <article class="agent"><div class="ico">◈</div><b>VAULT</b><small>Budget & finances</small></article>
+      <article class="agent"><div class="ico">⌘</div><b>BUILDER</b><small>Projets & business</small></article>
+      <article class="agent"><div class="ico">◎</div><b>HORIZON</b><small>Voyages & opportunités</small></article>
+    </section>
+    <section class="chat">
+      <div class="chat-head"><span class="dot"></span> JARVIS · DIRECTEUR</div>
+      <div class="bubble" id="reply">Interface prête. Je suis encore en mode prototype : connectons maintenant le moteur IA et la mémoire sécurisée.</div>
+      <form class="compose" id="form"><input id="message" autocomplete="off" placeholder="Écrire à JARVIS…" aria-label="Message"><button type="submit">➤</button></form>
+      <div class="hint">Prototype local : les messages ne sont pas encore envoyés à une IA.</div>
+    </section>
+  </main>
+  <nav class="bottom">
+    <button class="nav active"><span>⌂</span>Accueil</button>
+    <button class="nav"><span>◉</span>Agents</button>
+    <button class="nav"><span>▤</span>Missions</button>
+    <button class="nav"><span>⚙</span>Réglages</button>
+  </nav>
+  <script>
+    document.getElementById('form').addEventListener('submit',e=>{
+      e.preventDefault(); const input=document.getElementById('message'); const reply=document.getElementById('reply');
+      if(!input.value.trim()) return;
+      reply.textContent='Message enregistré dans cette démonstration : « '+input.value.trim()+' ». Le moteur IA sera ajouté à l’étape suivante.';
+      input.value='';
+    });
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+  </script>
+</body></html>

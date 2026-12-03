@@ -1,0 +1,10 @@
+{
+  "name": "JARVIS - Personal Intelligence System",
+  "short_name": "JARVIS",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050b18",
+  "theme_color": "#050b18",
+  "description": "Assistant personnel multi-agents"
+}
